@@ -1,8 +1,15 @@
+import os
 import psycopg
+from pathlib import Path
+from dotenv import load_dotenv
 
-CONN_STR = "postgresql://postgres:33550336@127.0.0.1:5433/postgres?connect_timeout=5"
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+CONN_STR = os.getenv("DATABASE_URL", "")
 
 def main():
+    if not CONN_STR:
+        print("[ERROR] DATABASE_URL not set in .env")
+        return
     conn = psycopg.connect(CONN_STR, autocommit=True)
     with conn.cursor() as cur:
         cur.execute("SELECT 1 FROM pg_database WHERE datname = %s", ("aero_platform",))
