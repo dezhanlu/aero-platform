@@ -36,10 +36,11 @@ app.include_router(products.router)
 app.include_router(inquiries.router)
 app.include_router(auth.router)
 
-# Mount static assets (css, js, assets directories) with explicit prefixes
-app.mount("/css",    StaticFiles(directory=str(FRONTEND_DIR / "css")),             name="css")
-app.mount("/js",     StaticFiles(directory=str(FRONTEND_DIR / "js")),              name="js")
-app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIR / "assets")),          name="assets")
+# Mount static assets — conditional so startup doesn't crash when dirs are missing
+for _subdir, _name in [("css", "css"), ("js", "js"), ("assets", "assets")]:
+    _dir = FRONTEND_DIR / _subdir
+    if _dir.is_dir():
+        app.mount(f"/{_subdir}", StaticFiles(directory=str(_dir)), name=_name)
 
 
 @app.get("/api/health")

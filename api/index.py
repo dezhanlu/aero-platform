@@ -1,6 +1,6 @@
 """
 Vercel serverless entry point.
-Handles /api/* routes only. Static files are served by Vercel CDN from public/.
+All routes handled by FastAPI. public/ is bundled via includeFiles.
 """
 import sys
 from pathlib import Path
